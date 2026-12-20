@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>4月2日｜班編成・配車</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:auto;
+ padding:14px 12px 60px;
+ max-width:650px;
+ background:#f3f6f5;
+ color:#172e32;
+ font:15px/1.55 system-ui,sans-serif;
+}
+header{
+ background:#143b40;
+ color:white;
+ padding:16px 20px;
+ border-radius:14px;
+ margin-bottom:16px;
+}
+header small{color:#bde5ca;letter-spacing:2px}
+h1{font-size:23px;margin:4px 0}
+h2{font-size:17px;margin:18px 0 8px}
+button,input,textarea{
+ font:inherit;
+ border:1px solid #bccbc9;
+ border-radius:9px;
+ background:white;
+ color:#153536;
+ padding:9px;
+}
+button{
+ cursor:pointer;
+ min-height:44px;
+ touch-action:manipulation;
+}
+button:disabled{
+ background:#eee;
+ color:#966060;
+ border-color:#ddd;
+ cursor:default;
+}
+input[type=text],textarea{
+ display:block;
+ width:100%;
+ font-size:16px;
+ margin-top:5px;
+ background:#fff;
+ color:#172e32;
+ caret-color:#172e32;
+ user-select:text;
+ -webkit-user-select:text;
+}
+textarea{
+ height:100px;
+ resize:none;
+ overflow-y:auto;
+ overscroll-behavior-y:contain;
+ overflow-anchor:none;
+}
+label{display:block;margin-top:14px}
+.row{
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+ align-items:center;
+ margin:10px 0;
+}
+.row button{min-width:44px}
+#tabs button.active{
+ background:#339cff;
+ color:#061829;
+ border-color:#339cff;
+ font-weight:bold;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-auto-rows:76px;
+ gap:4px;
+}
+.grid button{
+ width:100%;
+ height:100%;
+ padding:2px;
+ border-width:2px;
+ display:flex;
+ flex-direction:column;
+ justify-content:center;
+ align-items:center;
+ gap:3px;
+ overflow-wrap:anywhere;
+ font-size:clamp(12px,3.6vw,14px);
+}
+.grid button span{
+ font-size:12px;
+ line-height:16px;
+ opacity:.85;
+}
+.grid button.selected{
+ background:#166534;
+ border:2px solid #166534;
+ color:white;
+}
+.grid button.selected::before{
+ content:"✓";
+ font-size:12px;
+ line-height:12px;
+}
+.grid button.locked{
+ background:#fce8e8;
+ border-color:#e3b4b4;
+ color:#a12c2c;
+}
+#summary{
+ background:white;
+ border-radius:10px;
+ padding:12px;
+ white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ font:inherit;
+}
+.primary{
+ background:#166534;
+ color:white;
+ font-weight:bold;
+ width:100%;
+ margin-top:12px;
+}
+.secondary{
+ background:#20494e;
+ color:white;
+ width:100%;
+ margin-top:10px;
+}
+#message{
+ color:#a12c2c;
+ font-weight:bold;
+ margin-top:12px;
+}
+#count{font-weight:bold;margin:12px 0}
+small{font-size:12px}
+hr{border:0;border-top:1px solid #cad5d3;margin:22px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+
+<header>
+<small>４月２日 ／ 朝の準備</small>
+<h1>班編成・配車</h1>
+</header>
+
+<noscript>
+<p>選択操作にはJavaScriptが必要です。GitHub Pagesで開いてください。</p>
+</noscript>
+
+<div class="row">
+<strong>班数</strong>
+<button id="minus">−</button>
+<strong id="number">1</strong>
+<button id="plus">＋</button>
+</div>
+
+<div class="row" id="tabs"></div>
+
+<label>作業名
+<input type="text" id="job" placeholder="作業名を入力">
+</label>
+
+<div id="count">人員 0名　車両 0台</div>
+
+<h2>人員</h2>
+<div class="grid" id="people">
+<button>太郎<span>指揮・弓</span></button>
+<button>美和<span>看護</span></button>
+<button>澪<span>運転・弓</span></button>
+<button>健人<span>警備</span></button>
+<button>優紀<span>調理・護衛</span></button>
+<button>菜月<span>監督</span></button>
+<button>佐藤父<span>整備</span></button>
+<button>佐藤母<span>生活管理</span></button>
+<button>中村修平<span>農業・整備</span></button>
+<button>藤原夫<span>運搬・護衛</span></button>
+<button>佐伯直人<span>大型・整備</span></button>
+<button>小野真紀<span>補給・護衛</span></button>
+<button>河合正志<span>木工</span></button>
+<button>河合恵子<span>炊事</span></button>
+<button>西岡由美<span>在庫</span></button>
+<button>藤本健一<span>機械組立</span></button>
+<button>藤本真紀<span>帳簿</span></button>
+<button>小野佳代<span>調理</span></button>
+<button>小野航<span>検品</span></button>
+<button>佐伯幸子<span>補修</span></button>
+<button>宮本達也<span>精密加工</span></button>
+<button>宮本亮介<span>機械調整</span></button>
+<button disabled>松井直樹<span>研究専従</span></button>
+<button disabled>藤原理恵<span>研究専従</span></button>
+</div>
+
+<h2>車両</h2>
+<div class="grid" id="cars">
+<button>白バン<span>5席</span></button>
+<button>黒軽<span>4席</span></button>
+<button>2tトラック<span>3席</span></button>
+<button>4tトラック<span>3席</span></button>
+<button>キャブコン01<span>6席</span></button>
+<button>キャブコン02<span>6席</span></button>
+<button>キャブコン03<span>6席</span></button>
+<button>キャブコン04<span>定員要確認</span></button>
+<button>キャブコン05<span>定員要確認</span></button>
+<button>大型回収車<span>定員要確認</span></button>
+<button>第二ローリー<span>定員要確認</span></button>
+<button disabled>第一ローリー<span>自走不可</span></button>
+</div>
+
+<small>車両未選択は在所扱い。赤色は他班に配属済み。</small>
+
+<label>班別指示
+<textarea id="memo" placeholder="この班への指示"></textarea>
+</label>
+
+<label>全班共通指示
+<textarea id="common" placeholder="全班への共通指示"></textarea>
+</label>
+
+<h2>全班確認</h2>
+<pre id="summary"></pre>
+
+<label>
+<input type="checkbox" id="art">
+次の場面をイラスト化
+</label>
+
+<button class="primary" id="approve">
+全班を一括確定・承認文をコピー
+</button>
+
+<hr>
+
+<label>GMへの質問・訂正（時間消費なし）
+<textarea id="question" placeholder="質問・訂正を入力"></textarea>
+</label>
+
+<button class="secondary" id="ask">
+GMへの質問だけコピー
+</button>
+
+<div id="message" aria-live="polite"></div>
+<textarea id="output" readonly hidden></textarea>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const people=[...$('people').querySelectorAll('button')];
+const cars=[...$('cars').querySelectorAll('button')];
+
+function setup(list){
+ list.forEach(b=>{
+  b.dataset.name=b.firstChild.textContent.trim();
+  b.dataset.info=b.querySelector('span').textContent;
+  b.dataset.fixed=b.disabled?'1':'0';
+ });
+}
+setup(people);
+setup(cars);
+
+function newTeam(){
+ return {
+  job:'',
+  people:[],
+  cars:[],
+  memo:''
+ };
+}
+
+let teams=[newTeam()];
+let total=1;
+let current=0;
+
+const active=()=>teams.slice(0,total);
+
+function updateSummary(){
+ $('summary').textContent=active().map((t,i)=>
+  '班'+(i+1)+' '+
+  (t.job||'作業未入力')+'／'+
+  (t.people.join('・')||'人員未選択')+'／'+
+  (t.cars.join('・')||'在所')+
+  (t.memo?'　'+t.memo:'')
+ ).join('\n');
+
+ $('output').hidden=true;
+ $('message').textContent='';
+}
+
+function refreshButtons(list,key){
+ list.forEach(b=>{
+  const name=b.dataset.name;
+  const owner=active().findIndex(t=>t[key].includes(name));
+  const selected=owner===current;
+  const locked=owner>=0&&!selected;
+
+  b.disabled=locked||b.dataset.fixed==='1';
+  b.classList.toggle('selected',selected);
+  b.classList.toggle('locked',locked);
+  b.setAttribute('aria-pressed',String(selected));
+
+  b.querySelector('span').textContent=
+   locked?'班'+(owner+1)+' 配属済':b.dataset.info;
+ });
+}
+
+function refresh(){
+ const t=teams[current];
+
+ $('number').textContent=total;
+ $('minus').disabled=total===1;
+ $('plus').disabled=
+  total>=people.filter(b=>b.dataset.fixed==='0').length;
+
+ $('tabs').replaceChildren();
+
+ active().forEach((team,i)=>{
+  const b=document.createElement('button');
+  b.textContent='班'+(i+1);
+  b.classList.toggle('active',i===current);
+  b.onclick=()=>{
+   current=i;
+   refresh();
+  };
+  $('tabs').append(b);
+ });
+
+ $('job').value=t.job;
+ $('memo').value=t.memo;
+
+ $('count').textContent=
+  '人員 '+t.people.length+'名　車両 '+t.cars.length+'台';
+
+ refreshButtons(people,'people');
+ refreshButtons(cars,'cars');
+ updateSummary();
+}
+
+function bind(list,key){
+ list.forEach(b=>{
+  b.onclick=()=>{
+   if(b.disabled)return;
+
+   const name=b.dataset.name;
+   const a=teams[current][key];
+   const index=a.indexOf(name);
+
+   if(index>=0){
+    a.splice(index,1);
+   }else{
+    a.push(name);
+   }
+
+   refresh();
+  };
+ });
+}
+
+bind(people,'people');
+bind(cars,'cars');
+
+$('plus').onclick=()=>{
+ if(!teams[total]){
+  teams[total]=newTeam();
+ }
+
+ const restored=teams[total];
+ const removed=[];
+
+ for(const key of ['people','cars']){
+  restored[key]=restored[key].filter(name=>{
+   if(active().some(t=>t[key].includes(name))){
+    removed.push(name);
+    return false;
+   }
+   return true;
+  });
+ }
+
+ current=total;
+ total++;
+ refresh();
+
+ if(removed.length){
+  $('message').textContent=
+   '重複のため復元対象外　'+removed.join('・');
+ }
+};
+
+$('minus').onclick=()=>{
+ if(total<=1)return;
+ total--;
+ current=Math.min(current,total-1);
+ refresh();
+};
+
+$('job').oninput=e=>{
+ teams[current].job=e.target.value;
+ updateSummary();
+};
+
+$('memo').oninput=e=>{
+ teams[current].memo=e.target.value;
+ updateSummary();
+};
+
+$('common').oninput=updateSummary;
+$('art').onchange=updateSummary;
+$('question').oninput=updateSummary;
+
+async function copyText(text){
+ const out=$('output');
+
+ out.value=text;
+ out.hidden=false;
+
+ try{
+  await navigator.clipboard.writeText(text);
+  $('message').style.color='#166534';
+  $('message').textContent=
+   'コピーしました。チャットに貼り付けてください。';
+ }catch{
+  out.focus();
+  out.select();
+  out.setSelectionRange(0,text.length);
+
+  let success=false;
+
+  try{
+   success=document.execCommand('copy');
+  }catch{}
+
+  $('message').style.color=success?'#166534':'#a12c2c';
+  $('message').textContent=success
+   ?'コピーしました。'
+   :'下の文章を長押ししてコピーしてください。';
+ }
+}
+
+$('approve').onclick=()=>{
+ const missing=active().findIndex(t=>
+  !t.job.trim()||!t.people.length
+ );
+
+ if(missing>=0){
+  $('message').style.color='#a12c2c';
+  $('message').textContent=
+   '班'+(missing+1)+'の作業名と人員を指定してください。';
+  return;
+ }
+
+ const lines=[
+  '朝の班編成を承認。',
+  $('summary').textContent
+ ];
+
+ if($('common').value.trim()){
+  lines.push('全班共通指示　'+$('common').value);
+ }
+
+ if($('art').checked){
+  lines.push('次の場面をイラスト化。');
+ }
+
+ copyText(lines.join('\n'));
+};
+
+$('ask').onclick=()=>{
+ const question=$('question').value.trim();
+
+ if(!question){
+  $('message').style.color='#a12c2c';
+  $('message').textContent='質問を入力してください。';
+  return;
+ }
+
+ copyText('GM質問（進行なし）\n'+question);
+};
+
+refresh();
+</script>
+
+</body>
+</html>
