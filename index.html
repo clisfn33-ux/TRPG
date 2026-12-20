@@ -143,8 +143,37 @@ label{display:block;margin-top:14px}
 }
 #count{font-weight:bold;margin:12px 0}
 small{font-size:12px}
-hr{border:0;border-top:1px solid #cad5d3;margin:22px 0}
+hr{
+ border:0;
+ border-top:1px solid #cad5d3;
+ margin:22px 0;
+}
 [hidden]{display:none!important}
+.github-area{
+ margin-top:30px;
+ text-align:center;
+}
+.github-button{
+ display:block;
+ width:100%;
+ padding:14px;
+ background:#24292f;
+ color:#ffffff;
+ text-decoration:none;
+ border-radius:10px;
+ font-size:16px;
+ font-weight:bold;
+ text-align:center;
+ touch-action:manipulation;
+}
+.github-button:active{
+ background:#424a53;
+}
+.github-note{
+ font-size:12px;
+ color:#778888;
+ margin-top:8px;
+}
 </style>
 </head>
 <body>
@@ -252,6 +281,21 @@ GMへの質問だけコピー
 <div id="message" aria-live="polite"></div>
 <textarea id="output" readonly hidden></textarea>
 
+<hr>
+
+<div class="github-area">
+ <a
+  class="github-button"
+  href="https://github.com/clisfn33-ux/TRPG/edit/main/index.html"
+  target="_blank"
+  rel="noopener noreferrer">
+  ⚙️ GitHubでHTMLを編集
+ </a>
+ <p class="github-note">
+  人員・車両・UIの更新用
+ </p>
+</div>
+
 <script>
 const $=id=>document.getElementById(id);
 
@@ -265,6 +309,7 @@ function setup(list){
   b.dataset.fixed=b.disabled?'1':'0';
  });
 }
+
 setup(people);
 setup(cars);
 
@@ -391,6 +436,7 @@ $('plus').onclick=()=>{
  refresh();
 
  if(removed.length){
+  $('message').style.color='#a12c2c';
   $('message').textContent=
    '重複のため復元対象外　'+removed.join('・');
  }
