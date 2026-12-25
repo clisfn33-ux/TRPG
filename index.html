@@ -1,209 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>4月2日｜班編成・配車</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>４月２日｜班編成・配車</title>
 <style>
 *{box-sizing:border-box}
-body{
- margin:auto;
- padding:14px 12px 60px;
- max-width:650px;
- background:#f3f6f5;
- color:#172e32;
- font:15px/1.55 system-ui,sans-serif;
-}
-header{
- background:#143b40;
- color:white;
- padding:16px 20px;
- border-radius:14px;
- margin-bottom:16px;
-}
-header small{color:#bde5ca;letter-spacing:2px}
-h1{font-size:23px;margin:4px 0}
-h2{font-size:17px;margin:18px 0 8px}
-button,input,textarea{
- font:inherit;
- border:1px solid #bccbc9;
- border-radius:9px;
- background:white;
- color:#153536;
- padding:9px;
-}
-button{
- cursor:pointer;
- min-height:44px;
- touch-action:manipulation;
-}
-button:disabled{
- background:#eee;
- color:#966060;
- border-color:#ddd;
- cursor:default;
-}
-input[type=text],textarea{
- display:block;
- width:100%;
- font-size:16px;
- margin-top:5px;
- background:#fff;
- color:#172e32;
- caret-color:#172e32;
- user-select:text;
- -webkit-user-select:text;
-}
-textarea{
- height:100px;
- resize:none;
- overflow-y:auto;
- overscroll-behavior-y:contain;
- overflow-anchor:none;
-}
-label{display:block;margin-top:14px}
-.row{
- display:flex;
- flex-wrap:wrap;
- gap:8px;
- align-items:center;
- margin:10px 0;
-}
-.row button{min-width:44px}
-#tabs button.active{
- background:#339cff;
- color:#061829;
- border-color:#339cff;
- font-weight:bold;
-}
-.grid{
- display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));
- grid-auto-rows:76px;
- gap:4px;
-}
-.grid button{
- width:100%;
- height:100%;
- padding:2px;
- border-width:2px;
- display:flex;
- flex-direction:column;
- justify-content:center;
- align-items:center;
- gap:3px;
- overflow-wrap:anywhere;
- font-size:clamp(12px,3.6vw,14px);
-}
-.grid button span{
- font-size:12px;
- line-height:16px;
- opacity:.85;
-}
-.grid button.selected{
- background:#166534;
- border:2px solid #166534;
- color:white;
-}
-.grid button.selected::before{
- content:"✓";
- font-size:12px;
- line-height:12px;
-}
-.grid button.locked{
- background:#fce8e8;
- border-color:#e3b4b4;
- color:#a12c2c;
-}
-#summary{
- background:white;
- border-radius:10px;
- padding:12px;
- white-space:pre-wrap;
- overflow-wrap:anywhere;
- font:inherit;
-}
-.primary{
- background:#166534;
- color:white;
- font-weight:bold;
- width:100%;
- margin-top:12px;
-}
-.secondary{
- background:#20494e;
- color:white;
- width:100%;
- margin-top:10px;
-}
-#message{
- color:#a12c2c;
- font-weight:bold;
- margin-top:12px;
-}
-#count{font-weight:bold;margin:12px 0}
+body{max-width:650px;margin:auto;padding:12px;background:#f3f6f5;color:#143b40;font:15px/1.5 sans-serif}
+header,button,select,input,textarea,label,a{border-radius:8px;padding:9px}
+header,.dark{background:#143b40;color:white}
+strong{display:block;font-size:22px}
+h2{font-size:16px;margin:14px 0 5px}
+button,select,input,textarea,label,a{background:white;color:inherit;border:1px solid #bccdcb;font:inherit}
+button,a{font-weight:bold;cursor:pointer}
+input,textarea,select,.wide,a{display:block;width:100%;margin:5px 0 10px;font-size:16px}
+textarea{min-height:78px;resize:vertical}
+input[type=checkbox],input[type=radio]{display:inline;width:18px;height:18px;margin:0 5px;vertical-align:middle}
+.row,label{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin:8px 0}
+.row>*{flex:auto}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.grid button{position:relative;height:38px;padding:0;font-size:13px;line-height:16px}
+span{display:block;font-size:10px;font-weight:normal}
+button:disabled{background:#e1e8e7;color:#586666;cursor:default}
+.warn{background:#fff4d8;color:#754200;border-color:#daac55}
+button.lock{background:#fce8e8;color:#a12c2c}
+.on{background:#166534;color:white}
+.on:before{content:'✓';position:absolute;left:3px}
+.blue,label:has(:checked){background:#205fc5;color:white}
+a{text-align:center;text-decoration:none}
 small{font-size:12px}
-hr{
- border:0;
- border-top:1px solid #cad5d3;
- margin:22px 0;
-}
-[hidden]{display:none!important}
-.github-area{
- margin-top:30px;
- text-align:center;
-}
-.github-button{
- display:block;
- width:100%;
- padding:14px;
- background:#24292f;
- color:#ffffff;
- text-decoration:none;
- border-radius:10px;
- font-size:16px;
- font-weight:bold;
- text-align:center;
- touch-action:manipulation;
-}
-.github-button:active{
- background:#424a53;
-}
-.github-note{
- font-size:12px;
- color:#778888;
- margin-top:8px;
-}
+#msg,#clear{color:#982828}
 </style>
-</head>
-<body>
-
-<header>
-<small>４月２日 ／ 朝の準備</small>
-<h1>班編成・配車</h1>
-</header>
-
-<noscript>
-<p>選択操作にはJavaScriptが必要です。GitHub Pagesで開いてください。</p>
-</noscript>
-
+<header>４月２日 ／ 朝の準備<strong>班編成・配車</strong></header>
+<noscript>JavaScriptを有効にしてください。</noscript>
 <div class="row">
-<strong>班数</strong>
+<small id="status"></small>
+<button id="clear">入力内容を消去</button>
+</div>
+<div class="row">
+班数
 <button id="minus">−</button>
-<strong id="number">1</strong>
+<b id="num"></b>
 <button id="plus">＋</button>
 </div>
-
 <div class="row" id="tabs"></div>
-
-<label>作業名
-<input type="text" id="job" placeholder="作業名を入力">
-</label>
-
-<div id="count">人員 0名　車両 0台</div>
+作業名
+<input id="job" aria-label="作業名">
+帰宅予定
+<select id="time" aria-label="班の帰宅予定"></select>
+<b id="count"></b>
 
 <h2>人員</h2>
-<div class="grid" id="people">
+<div class="grid" id="p">
 <button>太郎<span>指揮・弓</span></button>
 <button>美和<span>看護</span></button>
 <button>澪<span>運転・弓</span></button>
@@ -226,314 +73,484 @@ hr{
 <button>佐伯幸子<span>補修</span></button>
 <button>宮本達也<span>精密加工</span></button>
 <button>宮本亮介<span>機械調整</span></button>
-<button disabled>松井直樹<span>研究専従</span></button>
-<button disabled>藤原理恵<span>研究専従</span></button>
+<button>松井直樹<span>研究専従</span></button>
+<button>藤原理恵<span>研究専従</span></button>
 </div>
 
 <h2>車両</h2>
-<div class="grid" id="cars">
-<button>白バン<span>5席</span></button>
+<div class="grid" id="c">
+<button disabled>白バン<span>5席・農協貸与中</span></button>
 <button>黒軽<span>4席</span></button>
 <button>2tトラック<span>3席</span></button>
 <button>4tトラック<span>3席</span></button>
 <button>キャブコン01<span>6席</span></button>
-<button>キャブコン02<span>6席</span></button>
+<button class="warn">キャブコン02<span>6席・中村居住中</span></button>
 <button>キャブコン03<span>6席</span></button>
-<button>キャブコン04<span>定員要確認</span></button>
-<button>キャブコン05<span>定員要確認</span></button>
-<button>大型回収車<span>定員要確認</span></button>
-<button>第二ローリー<span>定員要確認</span></button>
+<button>キャブコン04<span>6席</span></button>
+<button>キャブコン05<span>6席</span></button>
+<button>大型回収車<span>3席</span></button>
+<button>第二ローリー<span>3席</span></button>
 <button disabled>第一ローリー<span>自走不可</span></button>
+<button>小型バン<span>5席</span></button>
+</div>
+<small>車両未選択は在所。赤は他班。中村居住中も選択可。</small>
+
+<h2>班別指示</h2>
+<textarea id="memo"></textarea>
+
+<h2>全班共通指示</h2>
+<textarea id="common"></textarea>
+
+<label>
+<input type="checkbox" id="day">
+一日一括行動
+</label>
+
+<section id="detail" hidden>
+
+<h2>太郎の行動</h2>
+<textarea id="plan" placeholder="一日の予定・注意点"></textarea>
+
+太郎の帰宅予定
+<select id="home" aria-label="太郎の帰宅予定">
+<option value="">所属班に合わせる</option>
+</select>
+
+<div class="row">
+<label>
+<input type="checkbox" id="force">
+節約→強行
+</label>
+<label>
+<input type="checkbox" id="stop">
+判断時に中断
+</label>
 </div>
 
-<small>車両未選択は在所扱い。赤色は他班に配属済み。</small>
-
-<label>班別指示
-<textarea id="memo" placeholder="この班への指示"></textarea>
+<label>
+<input type="checkbox" id="routine">
+帰宅後の雑事を一括処理
 </label>
+<small>各班の報告を聞く、食事をとるなど。</small>
 
-<label>全班共通指示
-<textarea id="common" placeholder="全班への共通指示"></textarea>
+<h2>夜交流　<small>複数選択可</small></h2>
+<div class="grid" id="night"></div>
+
+<h2>交流内容の指示</h2>
+<textarea id="talk"></textarea>
+
+<h2>夜交流後の妻との時間</h2>
+<small>美和・澪・真紀</small>
+
+<div class="row">
+<label>
+<input type="radio" name="wife" id="rest" checked>
+甘やかして寝る
 </label>
+<label>
+<input type="radio" name="wife" id="love">
+夫婦の営み（子作り）
+</label>
+</div>
 
-<h2>全班確認</h2>
-<pre id="summary"></pre>
+<textarea id="wish" placeholder="妻との会話・指示（任意）"></textarea>
+
+</section>
 
 <label>
 <input type="checkbox" id="art">
 次の場面をイラスト化
 </label>
 
-<button class="primary" id="approve">
+<button class="wide blue" id="approve">
 全班を一括確定・承認文をコピー
 </button>
 
+<div role="status" id="msg"></div>
+<textarea id="out" hidden readonly style="display:none"></textarea>
+
 <hr>
 
-<label>GMへの質問・訂正（時間消費なし）
-<textarea id="question" placeholder="質問・訂正を入力"></textarea>
-</label>
+<h2>GMへの質問・訂正（時間消費なし）</h2>
+<textarea id="question"></textarea>
 
-<button class="secondary" id="ask">
+<button class="wide dark" id="ask">
 GMへの質問だけコピー
 </button>
 
-<div id="message" aria-live="polite"></div>
-<textarea id="output" readonly hidden></textarea>
-
 <hr>
 
-<div class="github-area">
- <a
-  class="github-button"
-  href="https://github.com/clisfn33-ux/TRPG/edit/main/index.html"
-  target="_blank"
-  rel="noopener noreferrer">
-  ⚙️ GitHubでHTMLを編集
- </a>
- <p class="github-note">
-  人員・車両・UIの更新用
- </p>
-</div>
+<a href="https://github.com/clisfn33-ux/TRPG/edit/main/index.html"
+target="_blank" rel="noopener noreferrer">
+⚙ GitHubでHTMLを編集
+</a>
 
 <script>
-const $=id=>document.getElementById(id);
+const $=id=>document.getElementById(id)
+const key='TRPG.teams.v2'
 
-const people=[...$('people').querySelectorAll('button')];
-const cars=[...$('cars').querySelectorAll('button')];
+const team=()=>({
+ job:'',
+ time:'18:00',
+ memo:'',
+ p:[],
+ c:[]
+})
 
-function setup(list){
- list.forEach(b=>{
-  b.dataset.name=b.firstChild.textContent.trim();
-  b.dataset.info=b.querySelector('span').textContent;
-  b.dataset.fixed=b.disabled?'1':'0';
- });
-}
+const init=()=>({
+ teams:[team()],
+ n:1,
+ i:0,
+ night:[],
+ fields:{rest:true}
+})
 
-setup(people);
-setup(cars);
+let s=init()
 
-function newTeam(){
- return {
-  job:'',
-  people:[],
-  cars:[],
-  memo:''
- };
-}
+const active=()=>s.teams.slice(0,s.n)
+const cur=()=>s.teams[s.i]
 
-let teams=[newTeam()];
-let total=1;
-let current=0;
+const fields=[
+ ...document.querySelectorAll('input,textarea,select')
+].filter(e=>!['job','memo','time','out'].includes(e.id))
 
-const active=()=>teams.slice(0,total);
+const prop=e=>
+ e.matches('[type=checkbox],[type=radio]')
+ ?'checked':'value'
 
-function updateSummary(){
- $('summary').textContent=active().map((t,i)=>
-  '班'+(i+1)+' '+
-  (t.job||'作業未入力')+'／'+
-  (t.people.join('・')||'人員未選択')+'／'+
-  (t.cars.join('・')||'在所')+
-  (t.memo?'　'+t.memo:'')
- ).join('\n');
-
- $('output').hidden=true;
- $('message').textContent='';
-}
-
-function refreshButtons(list,key){
- list.forEach(b=>{
-  const name=b.dataset.name;
-  const owner=active().findIndex(t=>t[key].includes(name));
-  const selected=owner===current;
-  const locked=owner>=0&&!selected;
-
-  b.disabled=locked||b.dataset.fixed==='1';
-  b.classList.toggle('selected',selected);
-  b.classList.toggle('locked',locked);
-  b.setAttribute('aria-pressed',String(selected));
-
-  b.querySelector('span').textContent=
-   locked?'班'+(owner+1)+' 配属済':b.dataset.info;
- });
-}
-
-function refresh(){
- const t=teams[current];
-
- $('number').textContent=total;
- $('minus').disabled=total===1;
- $('plus').disabled=
-  total>=people.filter(b=>b.dataset.fixed==='0').length;
-
- $('tabs').replaceChildren();
-
- active().forEach((team,i)=>{
-  const b=document.createElement('button');
-  b.textContent='班'+(i+1);
-  b.classList.toggle('active',i===current);
-  b.onclick=()=>{
-   current=i;
-   refresh();
-  };
-  $('tabs').append(b);
- });
-
- $('job').value=t.job;
- $('memo').value=t.memo;
-
- $('count').textContent=
-  '人員 '+t.people.length+'名　車両 '+t.cars.length+'台';
-
- refreshButtons(people,'people');
- refreshButtons(cars,'cars');
- updateSummary();
-}
-
-function bind(list,key){
- list.forEach(b=>{
-  b.onclick=()=>{
-   if(b.disabled)return;
-
-   const name=b.dataset.name;
-   const a=teams[current][key];
-   const index=a.indexOf(name);
-
-   if(index>=0){
-    a.splice(index,1);
-   }else{
-    a.push(name);
-   }
-
-   refresh();
-  };
- });
-}
-
-bind(people,'people');
-bind(cars,'cars');
-
-$('plus').onclick=()=>{
- if(!teams[total]){
-  teams[total]=newTeam();
+for(const id of ['time','home']){
+ for(let i=0;i<48;i++){
+  $(id).add(new Option(
+   String(i>>1).padStart(2,'0')+
+   (i%2?':30':':00')
+  ))
  }
-
- const restored=teams[total];
- const removed=[];
-
- for(const key of ['people','cars']){
-  restored[key]=restored[key].filter(name=>{
-   if(active().some(t=>t[key].includes(name))){
-    removed.push(name);
-    return false;
-   }
-   return true;
-  });
+ for(const v of ['未定','宿泊']){
+  $(id).add(new Option(v))
  }
+}
 
- current=total;
- total++;
- refresh();
+function statusText(v){
+ $('status').textContent=v
+}
 
- if(removed.length){
-  $('message').style.color='#a12c2c';
-  $('message').textContent=
-   '重複のため復元対象外　'+removed.join('・');
+function changed(){
+ $('out').style.display='none'
+ $('msg').textContent=''
+
+ for(const e of fields){
+  s.fields[e.id]=e[prop(e)]
  }
-};
-
-$('minus').onclick=()=>{
- if(total<=1)return;
- total--;
- current=Math.min(current,total-1);
- refresh();
-};
-
-$('job').oninput=e=>{
- teams[current].job=e.target.value;
- updateSummary();
-};
-
-$('memo').oninput=e=>{
- teams[current].memo=e.target.value;
- updateSummary();
-};
-
-$('common').oninput=updateSummary;
-$('art').onchange=updateSummary;
-$('question').oninput=updateSummary;
-
-async function copyText(text){
- const out=$('output');
-
- out.value=text;
- out.hidden=false;
 
  try{
-  await navigator.clipboard.writeText(text);
-  $('message').style.color='#166534';
-  $('message').textContent=
-   'コピーしました。チャットに貼り付けてください。';
+  localStorage.setItem(key,JSON.stringify(s))
+  statusText(
+   '保存済み '+
+   new Date().toTimeString().slice(0,5)
+  )
  }catch{
-  out.focus();
-  out.select();
-  out.setSelectionRange(0,text.length);
+  statusText('保存不可・閉じると消えます')
+ }
+}
 
-  let success=false;
+function sync(){
+ const time=active().find(
+  t=>t.p.includes('太郎')
+ )?.time||'18:00'
 
-  try{
-   success=document.execCommand('copy');
-  }catch{}
+ $('home').options[0].text=
+  '所属班に合わせる（'+time+'）'
 
-  $('message').style.color=success?'#166534':'#a12c2c';
-  $('message').textContent=success
-   ?'コピーしました。'
-   :'下の文章を長押ししてコピーしてください。';
+ $('detail').hidden=!$('day').checked
+
+ return $('home').value||time
+}
+
+const buttons=[]
+
+for(const k of ['p','c','night']){
+ for(const b of $(k).children){
+  const name=b.firstChild.textContent
+  const info=b.lastElementChild?.textContent
+
+  if(k==='p'&&name!=='太郎'){
+   const btn=document.createElement('button')
+   btn.textContent=name
+   $('night').append(btn)
+  }
+
+  if(b.disabled)continue
+
+  buttons.push({b,k,name,info})
+
+  b.onclick=()=>{
+   const a=k==='night'?s.night:cur()[k]
+   const i=a.indexOf(name)
+
+   if(i<0){
+    a.push(name)
+   }else{
+    a.splice(i,1)
+   }
+
+   render()
+   changed()
+  }
+ }
+}
+
+function render(){
+ $('num').textContent=s.n
+ $('minus').disabled=s.n===1
+ $('plus').disabled=s.n>=$('p').childElementCount
+
+ $('tabs').replaceChildren()
+
+ active().forEach((t,i)=>{
+  const b=document.createElement('button')
+  b.textContent='班'+(i+1)
+
+  if(i===s.i)b.className='blue'
+
+  b.onclick=()=>{
+   s.i=i
+   render()
+   changed()
+  }
+
+  $('tabs').append(b)
+ })
+
+ for(const id of ['job','time','memo']){
+  $(id).value=cur()[id]
+ }
+
+ $('count').textContent=
+  '人員 '+cur().p.length+
+  '名　車両 '+cur().c.length+'台'
+
+ for(const {b,k,name,info} of buttons){
+  const night=k==='night'
+
+  const owner=night
+   ?-1
+   :active().findIndex(t=>t[k].includes(name))
+
+  const on=night
+   ?s.night.includes(name)
+   :owner===s.i
+
+  b.disabled=owner>=0&&!on
+
+  b.classList.toggle('lock',b.disabled)
+  b.classList.toggle('on',on)
+  b.setAttribute('aria-pressed',String(on))
+
+  if(!night){
+   b.lastElementChild.textContent=b.disabled
+    ?'班'+(owner+1)+' 配属済'
+    :info
+  }
+ }
+
+ sync()
+}
+
+function restore(){
+ for(const e of fields){
+  e[prop(e)]=s.fields[e.id]??
+   (prop(e)==='checked'?false:'')
+ }
+
+ render()
+}
+
+try{
+ const saved=localStorage.getItem(key)
+
+ if(saved)s=JSON.parse(saved)
+
+ restore()
+ statusText(saved?'前回の入力を復元':'自動保存')
+}catch{
+ s=init()
+ restore()
+ statusText('保存データを読めません')
+}
+
+document.oninput=e=>{
+ const id=e.target.id
+
+ if(['job','time','memo'].includes(id)){
+  cur()[id]=e.target.value
+ }
+
+ sync()
+ changed()
+}
+
+$('plus').onclick=()=>{
+ const t=s.teams[s.n]??=team()
+ const removed=[]
+
+ for(const k of ['p','c']){
+  t[k]=t[k].filter(v=>{
+   if(!active().some(a=>a[k].includes(v))){
+    return true
+   }
+
+   removed.push(v)
+   return false
+  })
+ }
+
+ s.i=s.n++
+
+ render()
+ changed()
+
+ if(removed.length){
+  $('msg').textContent=
+   '重複のため復元対象外　'+removed.join('・')
+ }
+}
+
+$('minus').onclick=()=>{
+ s.n--
+ s.i=Math.min(s.i,s.n-1)
+
+ render()
+ changed()
+}
+
+$('clear').onclick=()=>{
+ if(!confirm(
+  '全班・一日行動・質問の入力を消去しますか？'
+ ))return
+
+ s=init()
+ restore()
+
+ $('out').value=''
+
+ changed()
+
+ try{
+  localStorage.removeItem(key)
+  statusText('消去しました')
+ }catch{
+  statusText('端末の保存データを消去できません')
+ }
+}
+
+async function copy(text){
+ const out=$('out')
+
+ try{
+  await navigator.clipboard.writeText(text)
+
+  $('msg').textContent=
+   'コピーしました。チャットに貼り付けてください。'
+ }catch{
+  out.value=text
+  out.hidden=false
+  out.style.display='block'
+
+  out.focus()
+  out.select()
+  out.setSelectionRange(0,text.length)
+
+  $('msg').textContent=
+   '選択した文章をコピーしてください。'
  }
 }
 
 $('approve').onclick=()=>{
- const missing=active().findIndex(t=>
-  !t.job.trim()||!t.people.length
- );
+ const i=active().findIndex(
+  t=>!t.job.trim()||!t.p.length
+ )
 
- if(missing>=0){
-  $('message').style.color='#a12c2c';
-  $('message').textContent=
-   '班'+(missing+1)+'の作業名と人員を指定してください。';
-  return;
+ if(i>=0){
+  $('msg').textContent=
+   '班'+(i+1)+'の作業名と人員を指定してください。'
+  return
  }
 
- const lines=[
-  '朝の班編成を承認。',
-  $('summary').textContent
- ];
+ const lines=['朝の班編成を承認。']
 
- if($('common').value.trim()){
-  lines.push('全班共通指示　'+$('common').value);
+ active().forEach((t,i)=>{
+  lines.push(
+   '班'+(i+1)+' '+
+   t.job+'／'+
+   t.p.join('・')+'／'+
+   (t.c.join('・')||'在所')+
+   '　帰宅予定 '+t.time+
+   '　'+t.memo
+  )
+ })
+
+ const add=(id,label)=>{
+  if($(id).value.trim()){
+   lines.push(label+'　'+$(id).value)
+  }
+ }
+
+ add('common','全班共通指示')
+
+ if($('day').checked){
+  lines.push(
+   '一日一括行動。太郎の帰宅予定 '+
+   sync()+
+   '（班と異なる場合は太郎のみ個別指定）'
+  )
+
+  add('plan','太郎の行動')
+
+  if($('force').checked){
+   lines.push('節約→強行')
+  }
+
+  if($('stop').checked){
+   lines.push('判断が必要な時は中断')
+  }
+
+  if($('routine').checked){
+   lines.push(
+    '帰宅後は各班の報告受け・食事などの雑事を一括処理。'
+   )
+  }
+
+  if(s.night.length){
+   lines.push('夜交流　'+s.night.join('・'))
+  }
+
+  add('talk','交流内容')
+
+  lines.push(
+   '妻三人と　'+
+   ($('love').checked
+    ?'夫婦の営み。子作りを希望。'
+    :'甘やかして寝る。')
+  )
+
+  add('wish','妻との会話・指示')
  }
 
  if($('art').checked){
-  lines.push('次の場面をイラスト化。');
+  lines.push('次の場面をイラスト化。')
  }
 
- copyText(lines.join('\n'));
-};
+ copy(lines.join('\n'))
+}
 
 $('ask').onclick=()=>{
- const question=$('question').value.trim();
+ const q=$('question').value.trim()
 
- if(!question){
-  $('message').style.color='#a12c2c';
-  $('message').textContent='質問を入力してください。';
-  return;
+ if(q){
+  copy('GM質問（進行なし）\n'+q)
+ }else{
+  $('msg').textContent='質問を入力してください。'
  }
-
- copyText('GM質問（進行なし）\n'+question);
-};
-
-refresh();
+}
 </script>
-
-</body>
 </html>
