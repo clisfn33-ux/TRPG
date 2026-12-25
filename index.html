@@ -79,7 +79,7 @@ small{font-size:12px}
 
 <h2>車両</h2>
 <div class="grid" id="c">
-<button disabled>白バン<span>5席・農協貸与中</span></button>
+<button>白バン<span>5席</span></button>
 <button>黒軽<span>4席</span></button>
 <button>2tトラック<span>3席</span></button>
 <button>4tトラック<span>3席</span></button>
@@ -91,7 +91,6 @@ small{font-size:12px}
 <button>大型回収車<span>3席</span></button>
 <button>第二ローリー<span>3席</span></button>
 <button disabled>第一ローリー<span>自走不可</span></button>
-<button>小型バン<span>5席</span></button>
 </div>
 <small>車両未選択は在所。赤は他班。中村居住中も選択可。</small>
 
@@ -357,6 +356,8 @@ function render(){
 }
 
 function restore(){
+ const allowed=new Set(buttons.filter(b=>b.k==='c').map(b=>b.name))
+ for(const t of s.teams)t.c=t.c.filter(v=>allowed.has(v))
  for(const e of fields){
   e[prop(e)]=s.fields[e.id]??
    (prop(e)==='checked'?false:'')
